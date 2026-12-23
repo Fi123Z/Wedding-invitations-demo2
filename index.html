@@ -1,0 +1,1010 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08271e">
+  <meta name="description" content="A wedding invitation celebrating love, family, and a lifetime together.">
+  <title>A Wedding Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Noto+Serif+Khmer:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --green: #0b3b2d;
+      --green-deep: #062219;
+      --green-light: #174b3b;
+      --gold: #d4af37;
+      --gold-light: #f3d58d;
+      --gold-deep: #8a6414;
+      --ivory: #f8f4ea;
+      --ink: #24372d;
+      --muted: #687568;
+      --serif: "Cormorant Garamond", "Noto Serif Khmer", Georgia, serif;
+      --display: "Cinzel", "Noto Serif Khmer", Georgia, serif;
+      --sans: "Plus Jakarta Sans", "Noto Serif Khmer", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      min-height: 100vh;
+      color: var(--ivory);
+      background:
+        radial-gradient(ellipse at 50% 20%, rgba(24, 83, 61, .8), transparent 48%),
+        radial-gradient(ellipse at 50% 100%, rgba(4, 23, 17, .95), transparent 65%),
+        linear-gradient(145deg, var(--green), var(--green-deep) 72%);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible,
+    [tabindex="0"]:focus-visible {
+      outline: 3px solid var(--gold-light);
+      outline-offset: 4px;
+    }
+    .ambient { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 4; }
+    .romdoul {
+      position: absolute;
+      top: -48px;
+      left: var(--left, 50%);
+      width: var(--size, 30px);
+      height: var(--size, 30px);
+      color: var(--gold-light);
+      opacity: 0;
+      animation: fall var(--duration, 16s) linear infinite;
+      animation-delay: var(--delay, 0s);
+      filter: drop-shadow(0 1px 4px rgba(212, 175, 55, .24));
+      will-change: transform;
+    }
+    .romdoul svg { display: block; width: 100%; height: 100%; }
+    @keyframes fall {
+      0% { transform: translate3d(0, -5vh, 0) rotate(0deg); opacity: 0; }
+      8% { opacity: .58; }
+      50% { transform: translate3d(34px, 50vh, 0) rotate(190deg); opacity: .48; }
+      92% { opacity: .38; }
+      100% { transform: translate3d(-20px, 110vh, 0) rotate(390deg); opacity: 0; }
+    }
+    .stage {
+      width: min(100%, 510px);
+      min-height: 100svh;
+      margin: 0 auto;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(180deg, rgba(5, 32, 23, .38), rgba(5, 32, 23, .08));
+      box-shadow: 0 0 90px rgba(0, 0, 0, .28);
+    }
+    .cover {
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 48px 28px 38px;
+      text-align: center;
+      transition: opacity 1s ease, transform 1s ease, visibility 1s;
+    }
+    .cover::before, .cover::after {
+      content: "";
+      position: absolute;
+      width: 76%;
+      height: 76%;
+      border: 1px solid rgba(212, 175, 55, .2);
+      pointer-events: none;
+    }
+    .cover::after { width: calc(76% - 12px); height: calc(76% - 12px); border-color: rgba(243, 213, 141, .1); }
+    .cover-content { width: 100%; max-width: 390px; position: relative; z-index: 1; }
+    .eyebrow {
+      margin: 0 0 14px;
+      color: var(--gold-light);
+      font: 500 10px/1.7 var(--sans);
+      letter-spacing: .28em;
+      text-transform: uppercase;
+    }
+    .cover h1 {
+      margin: 0;
+      color: var(--ivory);
+      font: 400 clamp(32px, 9vw, 45px)/1.1 var(--serif);
+      letter-spacing: .02em;
+    }
+    .khmer-names { display: block; margin-top: 8px; font: 500 20px/1.6 var(--serif); color: var(--gold-light); }
+    .cover-date { margin: 10px 0 28px; color: rgba(248, 244, 234, .72); font: 11px/1.8 var(--sans); letter-spacing: .12em; }
+    .language-switch { display: flex; width: fit-content; gap: 3px; margin: 0 auto 18px; padding: 3px; border: 1px solid rgba(138, 100, 20, .42); border-radius: 22px; }
+    .language-switch button { min-width: 39px; border: 0; border-radius: 18px; background: transparent; color: #75683d; padding: 5px 9px; font-size: 9px; }
+    .language-switch button[aria-pressed="true"] { background: #174b37; color: var(--gold-light); }
+    .cover .language-switch { border-color: rgba(243, 213, 141, .5); }
+    .cover .language-switch button { color: rgba(248, 244, 234, .8); }
+    .cover .language-switch button[aria-pressed="true"] { background: var(--gold-light); color: #173729; }
+    html[lang="km"] .eyebrow,
+    html[lang="km"] .cover-date,
+    html[lang="km"] .cover-hint,
+    html[lang="km"] .guest-pill,
+    html[lang="km"] .invite-mark,
+    html[lang="km"] .section-heading p,
+    html[lang="km"] .contract-kicker,
+    html[lang="km"] .detail-time,
+    html[lang="km"] .envelope-label,
+    html[lang="km"] .count-label { letter-spacing: normal; }
+    .guest-pill {
+      display: none;
+      width: fit-content;
+      margin: 0 auto 24px;
+      padding: 7px 14px;
+      border: 1px solid rgba(243, 213, 141, .55);
+      border-radius: 30px;
+      color: var(--gold-light);
+      font-size: 10px;
+      letter-spacing: .08em;
+    }
+    .guest-pill.visible { display: block; }
+    .envelope-wrap { perspective: 1000px; width: min(100%, 360px); margin: 0 auto; }
+    .envelope {
+      position: relative;
+      width: 100%;
+      height: 218px;
+      border: 1px solid var(--gold);
+      background: linear-gradient(145deg, #15513d, #0b382b 70%);
+      box-shadow: 0 22px 55px rgba(0, 0, 0, .35), inset 0 0 0 7px rgba(212, 175, 55, .07);
+      transform-style: preserve-3d;
+      cursor: pointer;
+      isolation: isolate;
+    }
+    .envelope:before {
+      content: "";
+      position: absolute;
+      inset: 9px;
+      border: 1px solid rgba(243, 213, 141, .45);
+      pointer-events: none;
+    }
+    .envelope:after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(32deg, transparent 49.7%, rgba(243, 213, 141, .42) 50%, transparent 50.4%),
+                  linear-gradient(-32deg, transparent 49.7%, rgba(243, 213, 141, .38) 50%, transparent 50.4%);
+      pointer-events: none;
+      opacity: .75;
+    }
+    .flap {
+      position: absolute;
+      z-index: 3;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 57%;
+      transform-origin: top center;
+      transform-style: preserve-3d;
+      transition: transform 1s cubic-bezier(.2, .75, .24, 1), z-index 0s .5s;
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      background: linear-gradient(160deg, #1a6048, #0b3b2d 70%);
+      border-top: 1px solid var(--gold);
+      filter: drop-shadow(0 1px 0 var(--gold));
+    }
+    .envelope.opened .flap { transform: rotateX(180deg); z-index: 0; }
+    .envelope-label {
+      position: absolute;
+      top: 32px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 4;
+      white-space: nowrap;
+      color: var(--gold-light);
+      font: 500 9px/1 var(--display);
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      transition: opacity .3s ease;
+    }
+    .seal {
+      position: absolute;
+      z-index: 5;
+      left: 50%;
+      top: 52%;
+      width: 66px;
+      height: 66px;
+      display: grid;
+      place-items: center;
+      transform: translate(-50%, -50%);
+      border: 2px solid #f2d98d;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 28%, #e9c65d, #aa7d1f 64%, #765210);
+      box-shadow: 0 3px 14px rgba(0, 0, 0, .4), inset 0 0 0 4px rgba(91, 61, 10, .25);
+      color: #563d12;
+      font: 600 18px var(--serif);
+      transition: opacity .45s ease, transform .55s ease;
+    }
+    .envelope.opened .seal { opacity: 0; transform: translate(-50%, -50%) scale(1.55) rotate(18deg); }
+    .envelope-frame { position: absolute; z-index: 2; width: 122px; height: 122px; object-fit: contain; opacity: .94; pointer-events: none; }
+    .envelope-frame.tl { top: 2px; left: 2px; }
+    .envelope-frame.tr { top: 2px; right: 2px; transform: scaleX(-1); }
+    .envelope-frame.bl { bottom: 2px; left: 2px; transform: scaleY(-1); }
+    .envelope-frame.br { bottom: 2px; right: 2px; transform: scale(-1); }
+    .cover-hint { margin: 21px 0 0; color: rgba(248, 244, 234, .58); font: 10px var(--sans); letter-spacing: .16em; text-transform: uppercase; }
+    .photo-reveal {
+      position: absolute;
+      z-index: 8;
+      top: 50%;
+      left: 50%;
+      width: min(58%, 215px);
+      aspect-ratio: 4 / 5;
+      padding: 7px;
+      background: var(--gold-light);
+      box-shadow: 0 18px 50px rgba(0, 0, 0, .55);
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, -30%) scale(.58) rotate(-5deg);
+    }
+    .photo-reveal img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .envelope.opened + .photo-reveal { animation: photoReveal 2.5s cubic-bezier(.2, .7, .2, 1) forwards; }
+    @keyframes photoReveal {
+      0%, 22% { opacity: 0; transform: translate(-50%, -25%) scale(.58) rotate(-5deg); }
+      48% { opacity: 1; transform: translate(-50%, -65%) scale(1) rotate(0); }
+      78% { opacity: 1; transform: translate(-50%, -70%) scale(1) rotate(0); }
+      100% { opacity: 0; transform: translate(-50%, -92%) scale(.96) rotate(1deg); }
+    }
+    .cover.leaving { opacity: 0; transform: scale(1.025); visibility: hidden; }
+    .invitation {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      min-height: 100svh;
+      background: var(--ivory);
+      color: var(--ink);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(12px);
+      transition: opacity .9s ease, transform .9s ease, visibility .9s;
+    }
+    .invitation.visible { position: relative; opacity: 1; visibility: visible; transform: none; }
+    .invite-inner { padding: 24px 19px 40px; }
+    .invite-topline { display: flex; justify-content: space-between; align-items: center; padding-bottom: 13px; border-bottom: 1px solid rgba(138, 100, 20, .28); }
+    .invite-mark { color: var(--gold-deep); font: 500 9px var(--display); letter-spacing: .15em; text-transform: uppercase; }
+    .header-actions { display: flex; align-items: center; gap: 7px; }
+    .header-actions .language-switch { margin: 0; }
+    .icon-button {
+      border: 1px solid rgba(138, 100, 20, .4);
+      border-radius: 20px;
+      background: transparent;
+      color: var(--ink);
+      padding: 7px 10px;
+      font-size: 10px;
+    }
+    .hero-card {
+      position: relative;
+      margin: 20px 0 24px;
+      padding: 10px 10px 19px;
+      text-align: center;
+      border: 1px solid var(--gold);
+      outline: 1px solid rgba(138, 100, 20, .4);
+      outline-offset: 4px;
+      background: linear-gradient(145deg, #fffdf7, #f3ecdc);
+    }
+    .hero-photo-wrap { width: 100%; height: 265px; overflow: hidden; position: relative; border: 5px solid #d6bd75; }
+    .hero-photo-wrap:after { content: ""; position: absolute; inset: 5px; border: 1px solid rgba(255,255,255,.76); pointer-events: none; }
+    .hero-photo { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .hero-card .eyebrow { margin: 17px 0 6px; color: var(--gold-deep); font-size: 9px; }
+    .hero-card h2 { margin: 0; font: 500 34px/1.05 var(--serif); color: #264234; }
+    .hero-khmer { margin: 4px 0 0; font: 500 17px/1.5 var(--serif); color: var(--gold-deep); }
+    .quote { margin: 11px auto 16px; max-width: 290px; color: #667164; font: italic 15px/1.4 var(--serif); }
+    .countdown { display: flex; justify-content: center; gap: 9px; }
+    .count-item { min-width: 52px; padding: 8px 5px 6px; border-top: 1px solid var(--gold); border-bottom: 1px solid var(--gold); }
+    .count-number { display: block; color: #375544; font: 500 19px var(--serif); }
+    .count-label { display: block; margin-top: 3px; color: #84794f; font-size: 8px; letter-spacing: .12em; text-transform: uppercase; }
+    .section-heading { text-align: center; margin: 27px 0 14px; }
+    .section-heading p { margin: 0 0 5px; color: var(--gold-deep); font: 500 9px var(--display); letter-spacing: .22em; text-transform: uppercase; }
+    .section-heading h2 { margin: 0; color: #2c4736; font: 500 29px/1.1 var(--serif); }
+    .contract {
+      position: relative;
+      padding: 23px 18px 20px;
+      border: 3px double var(--gold-deep);
+      outline: 1px solid rgba(138, 100, 20, .4);
+      outline-offset: 4px;
+      background:
+        radial-gradient(ellipse at center, rgba(255, 255, 255, .75), transparent 78%),
+        #f4eddd;
+      text-align: center;
+    }
+    .contract:before, .contract:after { content: "✦"; position: absolute; color: var(--gold-deep); font-size: 13px; top: 8px; }
+    .contract:before { left: 9px; } .contract:after { right: 9px; }
+    .contract-seal { width: 46px; height: 46px; display: grid; place-items: center; margin: -44px auto 12px; position: relative; border: 2px solid #f0d789; border-radius: 50%; background: radial-gradient(circle at 30% 25%, #e3c65e, #a6781b 68%); color: #594117; font: 600 15px var(--serif); box-shadow: 0 2px 7px #b4a37b; }
+    .contract-kicker { margin: 0; color: var(--gold-deep); font: 500 9px var(--display); letter-spacing: .22em; text-transform: uppercase; }
+    .contract h3 { margin: 8px 0 4px; color: #274333; font: 500 25px/1.1 var(--serif); }
+    .contract-copy { max-width: 310px; margin: 0 auto 17px; color: #697467; font: 14px/1.6 var(--serif); }
+    .family-line { margin: 10px 0 0; color: #5d6658; font: 12px/1.7 var(--serif); }
+    .family-line strong { color: #344b39; font-weight: 600; }
+    .decree-rule { width: 90px; height: 1px; margin: 16px auto; background: linear-gradient(90deg, transparent, var(--gold-deep), transparent); }
+    .detail-date { color: #344b39; font: 500 21px/1.2 var(--serif); }
+    .detail-time { margin: 4px 0 13px; color: #86713b; font: 11px var(--sans); letter-spacing: .09em; }
+    .venue-name { margin: 0; color: #344b39; font: 500 18px var(--serif); }
+    .venue-address { margin: 5px auto 13px; max-width: 280px; color: #70786b; font-size: 10px; line-height: 1.6; }
+    .venue-actions { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+    .small-link {
+      display: inline-block;
+      border: 1px solid rgba(138, 100, 20, .52);
+      border-radius: 20px;
+      background: transparent;
+      color: #5f5127;
+      text-decoration: none;
+      padding: 8px 12px;
+      font-size: 9px;
+      letter-spacing: .04em;
+    }
+    .timeline { margin: 21px 0 0; padding: 0; list-style: none; text-align: left; }
+    .timeline li { display: grid; grid-template-columns: 58px 1fr; gap: 11px; position: relative; padding: 0 0 15px 5px; }
+    .timeline li:not(:last-child):before { content: ""; position: absolute; left: 20px; top: 18px; bottom: 0; width: 1px; background: rgba(138, 100, 20, .4); }
+    .timeline-time { color: var(--gold-deep); font: 500 11px var(--display); }
+    .timeline-dot { position: absolute; left: 16px; top: 3px; width: 9px; height: 9px; border: 1px solid var(--gold-deep); border-radius: 50%; background: var(--ivory); }
+    .timeline-copy { padding-left: 14px; }
+    .timeline-copy strong { display: block; color: #344b39; font: 500 15px var(--serif); }
+    .timeline-copy span { display: block; margin-top: 3px; color: #778072; font-size: 9px; line-height: 1.5; }
+    .gallery { position: relative; }
+    .gallery-image-wrap { height: 245px; border: 5px solid #d6bd75; padding: 3px; background: #fffaf0; }
+    .gallery-image { width: 100%; height: 100%; object-fit: cover; display: block; transition: opacity .25s ease; }
+    .gallery-controls { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 10px; }
+    .gallery-controls button { border: 0; background: transparent; color: var(--gold-deep); font-size: 18px; padding: 5px 10px; }
+    .gallery-count { color: #798073; font-size: 9px; letter-spacing: .1em; }
+    .rsvp {
+      padding: 17px;
+      border: 1px solid rgba(138, 100, 20, .55);
+      background: rgba(255, 253, 247, .62);
+    }
+    .rsvp-intro { margin: 0 0 15px; text-align: center; color: #788072; font: 14px/1.5 var(--serif); }
+    .form-row { margin-bottom: 11px; }
+    .form-row label { display: block; margin-bottom: 5px; color: #475744; font-size: 9px; font-weight: 600; letter-spacing: .06em; }
+    .form-row input, .form-row select, .form-row textarea {
+      width: 100%;
+      border: 1px solid #d8d0bc;
+      border-radius: 0;
+      background: #fffdf8;
+      color: var(--ink);
+      padding: 10px 11px;
+      font-size: 12px;
+    }
+    .form-row textarea { min-height: 72px; resize: vertical; }
+    .form-row input::placeholder, .form-row textarea::placeholder { color: #9a9d91; }
+    .submit-button {
+      width: 100%;
+      border: 1px solid #8a6414;
+      background: linear-gradient(115deg, #174b37, #0b3326);
+      color: var(--gold-light);
+      padding: 12px;
+      font: 500 10px var(--display);
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    .form-status { min-height: 18px; margin: 10px 0 0; text-align: center; color: #31553b; font-size: 10px; line-height: 1.5; }
+    .footer { padding: 24px 0 7px; text-align: center; color: #817d69; }
+    .footer-flourish { color: var(--gold-deep); font: 21px var(--serif); }
+    .footer p { margin: 7px 0 0; font: italic 14px var(--serif); }
+    .toast {
+      position: fixed;
+      z-index: 20;
+      left: 50%;
+      bottom: 22px;
+      transform: translate(-50%, 15px);
+      border: 1px solid var(--gold);
+      background: #08271e;
+      color: var(--gold-light);
+      padding: 10px 15px;
+      font-size: 10px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .2s, transform .2s;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+    @media (min-width: 600px) {
+      body { padding: 24px 0; }
+      .stage { min-height: calc(100svh - 48px); border: 1px solid rgba(212, 175, 55, .28); }
+      .cover { min-height: calc(100svh - 50px); }
+      .invitation { min-height: calc(100svh - 50px); }
+      .invite-inner { padding: 27px 28px 40px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .romdoul { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient" id="ambient" aria-hidden="true"></div>
+  <main class="stage">
+    <section class="cover" id="cover" aria-label="Wedding invitation cover">
+      <div class="cover-content">
+        <p class="eyebrow" id="coverEyebrow"></p>
+        <h1 id="coverNames"></h1>
+        <span class="khmer-names" id="coverKhmer"></span>
+        <p class="cover-date" id="coverDate"></p>
+        <div class="language-switch" role="group" aria-label="Choose invitation language">
+          <button type="button" data-language="en" aria-pressed="true">EN</button>
+          <button type="button" data-language="km" aria-pressed="false">ខ្មែរ</button>
+        </div>
+        <p class="guest-pill" id="guestPill"></p>
+        <div class="envelope-wrap">
+          <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open the wedding invitation">
+            <img class="envelope-frame tl" src="assets/khmer-retro.png" alt="" aria-hidden="true">
+            <img class="envelope-frame tr" src="assets/khmer-retro.png" alt="" aria-hidden="true">
+            <img class="envelope-frame bl" src="assets/khmer-retro.png" alt="" aria-hidden="true">
+            <img class="envelope-frame br" src="assets/khmer-retro.png" alt="" aria-hidden="true">
+            <span class="envelope-label" id="envelopeLabel"></span>
+            <span class="flap" aria-hidden="true"></span>
+            <span class="seal" aria-hidden="true" id="sealMark"></span>
+          </div>
+          <div class="photo-reveal" id="photoReveal" aria-hidden="true"><img id="revealImage" alt=""></div>
+        </div>
+        <p class="cover-hint" id="coverHint"></p>
+      </div>
+    </section>
+
+    <article class="invitation" id="invitation" aria-label="Wedding invitation details" aria-hidden="true">
+      <div class="invite-inner">
+        <header class="invite-topline">
+          <span class="invite-mark" id="inviteMark"></span>
+          <div class="header-actions">
+            <div class="language-switch" role="group" aria-label="Choose invitation language">
+              <button type="button" data-language="en" aria-pressed="true">EN</button>
+              <button type="button" data-language="km" aria-pressed="false">ខ្មែរ</button>
+            </div>
+            <button type="button" class="icon-button" id="musicButton" aria-pressed="false">♪ <span id="musicLabel"></span></button>
+          </div>
+        </header>
+        <section class="hero-card" aria-labelledby="heroNames">
+          <div class="hero-photo-wrap"><img class="hero-photo" id="heroImage" alt=""></div>
+          <p class="eyebrow" id="heroEyebrow"></p>
+          <h2 id="heroNames"></h2>
+          <p class="hero-khmer" id="heroKhmer"></p>
+          <p class="quote" id="quote"></p>
+          <div class="countdown" id="countdown" aria-label="Countdown to the wedding">
+            <div class="count-item"><span class="count-number" id="days">--</span><span class="count-label" id="daysLabel">Days</span></div>
+            <div class="count-item"><span class="count-number" id="hours">--</span><span class="count-label" id="hoursLabel">Hours</span></div>
+            <div class="count-item"><span class="count-number" id="minutes">--</span><span class="count-label" id="minutesLabel">Minutes</span></div>
+            <div class="count-item"><span class="count-number" id="seconds">--</span><span class="count-label" id="secondsLabel">Seconds</span></div>
+          </div>
+        </section>
+
+        <div class="section-heading">
+          <p id="programKicker"></p>
+          <h2 id="programTitle"></h2>
+        </div>
+        <section class="contract" aria-label="Ceremony program and venue">
+          <div class="contract-seal" id="contractSeal" aria-hidden="true"></div>
+          <p class="contract-kicker" id="contractKicker"></p>
+          <h3 id="contractNames"></h3>
+          <p class="contract-copy" id="contractCopy"></p>
+          <p class="family-line" id="familyOne"></p>
+          <p class="family-line" id="familyTwo"></p>
+          <div class="decree-rule"></div>
+          <div class="detail-date" id="detailDate"></div>
+          <div class="detail-time" id="detailTime"></div>
+          <p class="venue-name" id="venueName"></p>
+          <p class="venue-address" id="venueAddress"></p>
+          <div class="venue-actions">
+            <button type="button" class="small-link" id="copyAddress"></button>
+            <a class="small-link" id="mapLink" target="_blank" rel="noopener noreferrer"></a>
+          </div>
+          <div class="decree-rule"></div>
+          <ol class="timeline" id="timeline"></ol>
+        </section>
+
+        <div class="section-heading">
+          <p id="galleryKicker"></p>
+          <h2 id="galleryTitle"></h2>
+        </div>
+        <section class="gallery" aria-label="Wedding photo gallery">
+          <div class="gallery-image-wrap"><img class="gallery-image" id="galleryImage" alt=""></div>
+          <div class="gallery-controls">
+            <button type="button" id="galleryPrev" aria-label="Previous photo">‹</button>
+            <span class="gallery-count" id="galleryCount" aria-live="polite"></span>
+            <button type="button" id="galleryNext" aria-label="Next photo">›</button>
+          </div>
+        </section>
+
+        <div class="section-heading">
+          <p id="rsvpKicker"></p>
+          <h2 id="rsvpTitle"></h2>
+        </div>
+        <section class="rsvp" aria-label="RSVP">
+          <p class="rsvp-intro" id="rsvpIntro"></p>
+          <form id="rsvpForm">
+            <div class="form-row">
+              <label for="rsvpName" id="nameLabel"></label>
+              <input id="rsvpName" name="name" autocomplete="name" required>
+            </div>
+            <div class="form-row">
+              <label for="attendance" id="attendanceLabel"></label>
+              <select id="attendance" name="attendance" required>
+                <option value="yes" id="attendYes"></option>
+                <option value="no" id="attendNo"></option>
+              </select>
+            </div>
+            <div class="form-row" id="guestCountRow">
+              <label for="guestCount" id="guestCountLabel"></label>
+              <select id="guestCount" name="guestCount"></select>
+            </div>
+            <div class="form-row">
+              <label for="rsvpNote" id="noteLabel"></label>
+              <textarea id="rsvpNote" name="note"></textarea>
+            </div>
+            <button class="submit-button" type="submit" id="submitLabel"></button>
+            <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+        <footer class="footer">
+          <span class="footer-flourish">❧</span>
+          <p id="footerText"></p>
+          <button type="button" class="icon-button" id="replayButton" style="margin-top:14px"></button>
+        </footer>
+      </div>
+    </article>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // Edit this object to personalize the invitation and its language.
+    const CONFIG = {
+      language: "en",
+      couple: {
+        first: "Sovann",
+        second: "Malis",
+        khmer: "សុវណ្ណ & មាលីស",
+        sealInitials: "S · M",
+        quote: "“Two souls, one heart, and a lifetime of becoming.”",
+        quoteKm: "« ព្រលឹងពីរ បេះដូងមួយ និងដំណើរជីវិតរួមគ្នាអស់មួយជីវិត។ »"
+      },
+      date: {
+        iso: "2027-10-24T16:00:00+07:00",
+        display: "Sunday, 24 October 2027",
+        displayKm: "ថ្ងៃអាទិត្យ ទី ២៤ ខែតុលា ឆ្នាំ ២០២៧",
+        time: "CEREMONY AT FOUR O’CLOCK IN THE AFTERNOON",
+        timeKm: "ពិធីចាប់ផ្តើមនៅម៉ោង ៤:០០ រសៀល",
+        cover: "SUNDAY · 24 OCTOBER 2027 · PHNOM PENH",
+        coverKm: "ថ្ងៃអាទិត្យ · ២៤ តុលា ២០២៧ · ភ្នំពេញ"
+      },
+      venue: {
+        name: "The Garden Pavilion",
+        nameKm: "សាលាសួនច្បារ (The Garden Pavilion)",
+        address: "123 Riverside Boulevard, Phnom Penh, Cambodia",
+        addressKm: "លេខ ១២៣ មហាវិថីមាត់ទន្លេ រាជធានីភ្នំពេញ ប្រទេសកម្ពុជា",
+        mapUrl: "https://maps.google.com/?q=123+Riverside+Boulevard+Phnom+Penh+Cambodia"
+      },
+      families: {
+        first: "Mr. & Mrs. Sok · Parents of the Groom",
+        firstKm: "លោក និង លោកស្រី សុខ · មាតាបិតាកូនកំលោះ",
+        second: "Mr. & Mrs. Chan · Parents of the Bride",
+        secondKm: "លោក និង លោកស្រី ចាន់ · មាតាបិតាកូនក្រមុំ"
+      },
+      photos: {
+        hero: "https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=1000&q=85",
+        gallery: [
+          "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1000&q=85",
+          "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1000&q=85",
+          "https://images.unsplash.com/photo-1529636798458-92182e662485?auto=format&fit=crop&w=1000&q=85"
+        ]
+      },
+      guestDefault: "",
+      musicUrl: "",
+      schedule: [
+        { time: "3:30 PM", timeKm: "៣:៣០ រសៀល", title: "Procession", titleKm: "ពិធីដង្ហែ", detail: "A traditional Khmer wedding entrance", detailKm: "ការដង្ហែតាមប្រពៃណីអាពាហ៍ពិពាហ៍ខ្មែរ" },
+        { time: "4:00 PM", timeKm: "៤:០០ រសៀល", title: "Vows & Contract Signing", titleKm: "ពាក្យសន្យា និងចុះកិច្ចសន្យា", detail: "The couple's promise before family", detailKm: "ពាក្យសន្យារបស់គូស្វាមីភរិយាចំពោះមុខក្រុមគ្រួសារ" },
+        { time: "4:45 PM", timeKm: "៤:៤៥ រសៀល", title: "Blessing Ceremony", titleKm: "ពិធីប្រសិទ្ធពរ", detail: "A blessing for a joyful life together", detailKm: "ជូនពរឱ្យជីវិតរួមគ្នាពោរពេញដោយសុភមង្គល" },
+        { time: "6:00 PM", timeKm: "៦:០០ ល្ងាច", title: "Reception", titleKm: "ពិធីជប់លៀង", detail: "Dinner, music, and celebration", detailKm: "អាហារពេលល្ងាច តន្ត្រី និងការអបអរសាទរ" }
+      ],
+      maxGuestCount: 5
+    };
+
+    const $ = (id) => document.getElementById(id);
+    const coupleNames = `${CONFIG.couple.first} & ${CONFIG.couple.second}`;
+    const dateObject = new Date(CONFIG.date.iso);
+    const guest = new URLSearchParams(window.location.search).get("to") || CONFIG.guestDefault;
+    const copy = {
+      en: {
+        languageLabel: "Choose invitation language",
+        coverSection: "Wedding invitation cover",
+        invitationSection: "Wedding invitation details",
+        countdownLabel: "Countdown to the wedding",
+        contractSection: "Ceremony program and venue",
+        gallerySection: "Wedding photo gallery",
+        rsvpSection: "RSVP",
+        galleryPrevious: "Previous photo",
+        galleryNext: "Next photo",
+        envelopeOpened: "Invitation opened",
+        openAria: "Open the wedding invitation",
+        guestReserved: "Invitation reserved for {guest}",
+        namePlaceholder: "e.g. Alex Morgan",
+        guest: "guest",
+        guests: "guests",
+        coverEyebrow: "With the blessing of our families",
+        invitation: "The Wedding Invitation",
+        open: "Open Invitation",
+        hint: "Tap the golden seal to open",
+        inviteMark: "A celebration of love",
+        musicOn: "Music on",
+        musicOff: "Music off",
+        audioUnsupported: "Audio is not supported in this browser.",
+        musicError: "Please check your music link and try again.",
+        heroEyebrow: "Together with our families",
+        programKicker: "A keepsake decree",
+        programTitle: "Ceremony Contract",
+        contractKicker: "Official wedding program",
+        contractCopy: "With grateful hearts, we invite you to witness the beginning of our shared journey.",
+        copyAddress: "Copy address",
+        openMap: "Open map",
+        galleryKicker: "Moments we cherish",
+        galleryTitle: "Our Story",
+        galleryAlt: "Wedding celebration photograph",
+        rsvpKicker: "Kindly reply",
+        rsvpTitle: "RSVP",
+        rsvpIntro: "Your presence would make our celebration complete.",
+        name: "Your name",
+        attendance: "Will you join us?",
+        yes: "Joyfully accepts",
+        no: "Regretfully declines",
+        guestCount: "Number of guests",
+        note: "A note for the couple (optional)",
+        submit: "Send your reply",
+        replySaved: "Reply saved",
+        success: "Thank you, {name}. Your reply has been saved on this device.",
+        declineSuccess: "Thank you for letting us know, {name}. You will be missed.",
+        footer: "With love, {names}",
+        replay: "Replay envelope",
+        copied: "Address copied",
+        copyError: "Could not copy automatically. Please select the address above.",
+        past: "Today is the day — we can’t wait to celebrate with you!",
+        days: "Days", hours: "Hours", minutes: "Minutes", seconds: "Seconds"
+      },
+      km: {
+        languageLabel: "ជ្រើសរើសភាសាលិខិតអញ្ជើញ",
+        coverSection: "ទំព័រមុខលិខិតអញ្ជើញមង្គលការ",
+        invitationSection: "ព័ត៌មានលិខិតអញ្ជើញមង្គលការ",
+        countdownLabel: "រាប់ថយក្រោយដល់ថ្ងៃមង្គលការ",
+        contractSection: "កម្មវិធីពិធីមង្គលការ និងទីតាំង",
+        gallerySection: "វិចិត្រសាលរូបថតមង្គលការ",
+        rsvpSection: "ការឆ្លើយតបការអញ្ជើញ",
+        galleryPrevious: "រូបថតមុន",
+        galleryNext: "រូបថតបន្ទាប់",
+        envelopeOpened: "បានបើកលិខិតអញ្ជើញ",
+        openAria: "បើកលិខិតអញ្ជើញមង្គលការ",
+        guestReserved: "លិខិតអញ្ជើញសម្រាប់ {guest}",
+        namePlaceholder: "ឧ. សុខា",
+        guest: "ភ្ញៀវ",
+        guests: "ភ្ញៀវ",
+        coverEyebrow: "ដោយមានពរជ័យពីក្រុមគ្រួសាររបស់យើង",
+        invitation: "លិខិតអញ្ជើញពិធីមង្គលការ",
+        open: "បើកលិខិតអញ្ជើញ",
+        hint: "ចុចលើត្រាមាសដើម្បីបើក",
+        inviteMark: "ពិធីអបអរសាទរសេចក្តីស្រឡាញ់",
+        musicOn: "បើកតន្ត្រី",
+        musicOff: "បិទតន្ត្រី",
+        audioUnsupported: "កម្មវិធីរុករកនេះមិនគាំទ្រសំឡេងទេ។",
+        musicError: "សូមពិនិត្យតំណភ្ជាប់តន្ត្រី ហើយព្យាយាមម្តងទៀត។",
+        heroEyebrow: "រួមជាមួយក្រុមគ្រួសាររបស់យើង",
+        programKicker: "លិខិតអនុស្សាវរីយ៍",
+        programTitle: "កម្មវិធីពិធីមង្គលការ",
+        contractKicker: "កម្មវិធីមង្គលការផ្លូវការ",
+        contractCopy: "ដោយមានចិត្តរីករាយ យើងខ្ញុំសូមអញ្ជើញលោកអ្នកចូលរួមជាសាក្សីក្នុងថ្ងៃចាប់ផ្តើមជីវិតរួមគ្នារបស់យើង។",
+        copyAddress: "ចម្លងអាសយដ្ឋាន",
+        openMap: "បើកផែនទី",
+        galleryKicker: "អនុស្សាវរីយ៍ដ៏មានតម្លៃ",
+        galleryTitle: "ដំណើររឿងរបស់យើង",
+        galleryAlt: "រូបថតពិធីមង្គលការ",
+        rsvpKicker: "សូមមេត្តាឆ្លើយតប",
+        rsvpTitle: "ការឆ្លើយតប",
+        rsvpIntro: "វត្តមានរបស់លោកអ្នក នឹងធ្វើឱ្យពិធីអបអរសាទររបស់យើងកាន់តែពេញលេញ។",
+        name: "ឈ្មោះរបស់លោកអ្នក",
+        attendance: "តើលោកអ្នកអាចចូលរួមបានទេ?",
+        yes: "ចូលរួមដោយរីករាយ",
+        no: "សូមអភ័យទោស មិនអាចចូលរួម",
+        guestCount: "ចំនួនភ្ញៀវ",
+        note: "សារជូនគូស្វាមីភរិយា (ជាជម្រើស)",
+        submit: "ផ្ញើការឆ្លើយតប",
+        replySaved: "បានរក្សាទុកការឆ្លើយតប",
+        success: "សូមអរគុណ {name}។ ការឆ្លើយតបរបស់អ្នកត្រូវបានរក្សាទុកក្នុងឧបករណ៍នេះ។",
+        declineSuccess: "សូមអរគុណដែលបានជូនដំណឹង {name}។ យើងនឹងនឹករលឹកអ្នក។",
+        footer: "ដោយក្តីស្រឡាញ់ ពី {names}",
+        replay: "បើកលិខិតម្តងទៀត",
+        copied: "បានចម្លងអាសយដ្ឋាន",
+        copyError: "មិនអាចចម្លងដោយស្វ័យប្រវត្តិទេ។ សូមជ្រើសរើសអាសយដ្ឋានខាងលើ។",
+        past: "ថ្ងៃនេះហើយ! យើងរីករាយដែលបានអបអរសាទរជាមួយអ្នក។",
+        days: "ថ្ងៃ", hours: "ម៉ោង", minutes: "នាទី", seconds: "វិនាទី"
+      }
+    };
+    let currentLanguage = copy[CONFIG.language] ? CONFIG.language : "en";
+    let TEXT = copy[currentLanguage];
+    let musicActive = false;
+    let rsvpResponse = null;
+
+    function setText(id, value) { $(id).textContent = value; }
+    function formatNumber(value, minimumIntegerDigits = 1) {
+      const formatted = new Intl.NumberFormat(currentLanguage === "km" ? "km-KH" : "en", {
+        minimumIntegerDigits,
+        useGrouping: false
+      }).format(value);
+      return currentLanguage === "km"
+        ? formatted.replace(/\d/g, (digit) => "០១២៣៤៥៦៧៨៩"[Number(digit)])
+        : formatted;
+    }
+    function initContent() {
+      document.title = `${coupleNames} · ${TEXT.invitation}`;
+      $("cover").setAttribute("aria-label", TEXT.coverSection);
+      $("invitation").setAttribute("aria-label", TEXT.invitationSection);
+      $("countdown").setAttribute("aria-label", TEXT.countdownLabel);
+      document.querySelector(".contract").setAttribute("aria-label", TEXT.contractSection);
+      document.querySelector(".gallery").setAttribute("aria-label", TEXT.gallerySection);
+      document.querySelector(".rsvp").setAttribute("aria-label", TEXT.rsvpSection);
+      $("galleryPrev").setAttribute("aria-label", TEXT.galleryPrevious);
+      $("galleryNext").setAttribute("aria-label", TEXT.galleryNext);
+      $("envelope").setAttribute("aria-label", opened ? TEXT.envelopeOpened : TEXT.openAria);
+      document.querySelectorAll(".language-switch").forEach((group) => {
+        group.setAttribute("aria-label", TEXT.languageLabel);
+      });
+      document.querySelectorAll("[data-language]").forEach((button) => {
+        button.setAttribute("aria-pressed", String(button.dataset.language === currentLanguage));
+      });
+      setText("coverEyebrow", TEXT.coverEyebrow);
+      setText("coverNames", coupleNames);
+      setText("coverKhmer", CONFIG.couple.khmer);
+      setText("coverDate", currentLanguage === "km" ? CONFIG.date.coverKm : CONFIG.date.cover);
+      setText("envelopeLabel", TEXT.open);
+      setText("sealMark", CONFIG.couple.sealInitials);
+      setText("coverHint", TEXT.hint);
+      setText("inviteMark", TEXT.inviteMark);
+      setText("musicLabel", musicActive ? TEXT.musicOn : TEXT.musicOff);
+      setText("heroEyebrow", TEXT.heroEyebrow);
+      setText("heroNames", coupleNames);
+      setText("heroKhmer", CONFIG.couple.khmer);
+      setText("quote", currentLanguage === "km" ? CONFIG.couple.quoteKm : CONFIG.couple.quote);
+      setText("programKicker", TEXT.programKicker);
+      setText("programTitle", TEXT.programTitle);
+      setText("contractSeal", CONFIG.couple.sealInitials);
+      setText("contractKicker", TEXT.contractKicker);
+      setText("contractNames", coupleNames);
+      setText("contractCopy", TEXT.contractCopy);
+      $("familyOne").innerHTML = `<strong>${escapeHtml(currentLanguage === "km" ? CONFIG.families.firstKm : CONFIG.families.first)}</strong>`;
+      $("familyTwo").innerHTML = `<strong>${escapeHtml(currentLanguage === "km" ? CONFIG.families.secondKm : CONFIG.families.second)}</strong>`;
+      setText("detailDate", currentLanguage === "km" ? CONFIG.date.displayKm : CONFIG.date.display);
+      setText("detailTime", currentLanguage === "km" ? CONFIG.date.timeKm : CONFIG.date.time);
+      setText("venueName", currentLanguage === "km" ? CONFIG.venue.nameKm : CONFIG.venue.name);
+      setText("venueAddress", currentLanguage === "km" ? CONFIG.venue.addressKm : CONFIG.venue.address);
+      setText("copyAddress", TEXT.copyAddress);
+      setText("mapLink", TEXT.openMap);
+      setText("galleryKicker", TEXT.galleryKicker);
+      setText("galleryTitle", TEXT.galleryTitle);
+      setText("rsvpKicker", TEXT.rsvpKicker);
+      setText("rsvpTitle", TEXT.rsvpTitle);
+      setText("rsvpIntro", TEXT.rsvpIntro);
+      setText("nameLabel", TEXT.name);
+      setText("attendanceLabel", TEXT.attendance);
+      setText("attendYes", TEXT.yes);
+      setText("attendNo", TEXT.no);
+      setText("guestCountLabel", TEXT.guestCount);
+      setText("noteLabel", TEXT.note);
+      if (rsvpResponse) {
+        const responseText = rsvpResponse.attendance === "yes" ? TEXT.success : TEXT.declineSuccess;
+        setText("formStatus", responseText.replace("{name}", rsvpResponse.name));
+      }
+      setText("submitLabel", rsvpResponse ? TEXT.replySaved : TEXT.submit);
+      setText("footerText", TEXT.footer.replace("{names}", coupleNames));
+      setText("replayButton", TEXT.replay);
+      setText("daysLabel", TEXT.days);
+      setText("hoursLabel", TEXT.hours);
+      setText("minutesLabel", TEXT.minutes);
+      setText("secondsLabel", TEXT.seconds);
+      $("heroImage").src = CONFIG.photos.hero;
+      $("heroImage").alt = `${coupleNames} ${TEXT.galleryAlt}`;
+      $("revealImage").src = CONFIG.photos.hero;
+      $("revealImage").alt = `${coupleNames}`;
+      $("mapLink").href = CONFIG.venue.mapUrl;
+      $("rsvpName").placeholder = guest || TEXT.namePlaceholder;
+      if (guest) {
+        setText("guestPill", TEXT.guestReserved.replace("{guest}", guest));
+        $("guestPill").classList.add("visible");
+        $("rsvpName").value = guest;
+      }
+      $("guestCount").replaceChildren();
+      for (let count = 1; count <= CONFIG.maxGuestCount; count++) {
+        const option = document.createElement("option");
+        option.value = String(count);
+        const displayCount = formatNumber(count);
+        option.textContent = `${displayCount} ${count === 1 ? TEXT.guest : TEXT.guests}`;
+        $("guestCount").append(option);
+      }
+      $("timeline").innerHTML = CONFIG.schedule.map((item) =>
+        `<li><span class="timeline-dot" aria-hidden="true"></span><span class="timeline-time">${escapeHtml(currentLanguage === "km" ? item.timeKm : item.time)}</span><span class="timeline-copy"><strong>${escapeHtml(currentLanguage === "km" ? item.titleKm : item.title)}</strong><span>${escapeHtml(currentLanguage === "km" ? item.detailKm : item.detail)}</span></span></li>`
+      ).join("");
+    }
+    function setLanguage(language) {
+      currentLanguage = copy[language] ? language : "en";
+      TEXT = copy[currentLanguage];
+      document.documentElement.lang = currentLanguage;
+      initContent();
+      updateCountdown();
+      showGallery(galleryIndex);
+    }
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, (char) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      })[char]);
+    }
+    function setupAmbient() {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const ambient = $("ambient");
+      const romdoulFlower = `
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <g transform="translate(1.2 2)" fill="#e5aa3d">
+            <path d="M24 3C18 7 11 17 15 26c2 4 5 6 9 8 4-2 7-4 9-8 4-9-3-19-9-23Z"/>
+            <path d="M20 19C13 17 5 19 2 26c-3 7 3 13 11 15 7 1 13-3 16-9-4-4-7-8-9-13Z"/>
+            <path d="M28 19c7-2 15 0 18 7 3 7-3 13-11 15-7 1-13-3-16-9 4-4 7-8 9-13Z"/>
+          </g>
+          <g stroke="#423a32" stroke-width="1.1" stroke-linejoin="round">
+            <path d="M24 3C18 7 11 17 15 26c2 4 5 6 9 8 4-2 7-4 9-8 4-9-3-19-9-23Z" fill="#ffd47c"/>
+            <path d="M20 19C13 17 5 19 2 26c-3 7 3 13 11 15 7 1 13-3 16-9-4-4-7-8-9-13Z" fill="#ffcf70"/>
+            <path d="M28 19c7-2 15 0 18 7 3 7-3 13-11 15-7 1-13-3-16-9 4-4 7-8 9-13Z" fill="#ffd984"/>
+          </g>
+          <circle cx="24" cy="24" r="8.3" fill="#ffd47a" stroke="#423a32" stroke-width="1.2"/>
+          <path d="M24 24v-8M23 25l-6 4M25 25l6 4" fill="none" stroke="#423a32" stroke-linecap="round" stroke-width="1.5"/>
+        </svg>`;
+      for (let i = 0; i < 11; i++) {
+        const flower = document.createElement("span");
+        flower.className = "romdoul";
+        flower.setAttribute("aria-hidden", "true");
+        flower.innerHTML = romdoulFlower;
+        flower.style.setProperty("--left", `${Math.random() * 100}%`);
+        flower.style.setProperty("--size", `${20 + Math.random() * 18}px`);
+        flower.style.setProperty("--duration", `${14 + Math.random() * 14}s`);
+        flower.style.setProperty("--delay", `${-Math.random() * 26}s`);
+        ambient.append(flower);
+      }
+    }
+    let opened = false;
+    function openInvitation() {
+      if (opened) return;
+      opened = true;
+      $("envelope").classList.add("opened");
+      $("envelope").setAttribute("aria-label", TEXT.envelopeOpened);
+      window.setTimeout(() => {
+        $("cover").classList.add("leaving");
+        $("invitation").classList.add("visible");
+        $("invitation").setAttribute("aria-hidden", "false");
+        $("invitation").scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 2100);
+    }
+    $("envelope").addEventListener("click", openInvitation);
+    $("envelope").addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openInvitation();
+      }
+    });
+    $("replayButton").addEventListener("click", () => {
+      opened = false;
+      $("cover").classList.remove("leaving");
+      $("invitation").classList.remove("visible");
+      $("invitation").setAttribute("aria-hidden", "true");
+      $("envelope").classList.remove("opened");
+      $("envelope").setAttribute("aria-label", TEXT.openAria);
+      $("cover").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    function updateCountdown() {
+      const remaining = dateObject.getTime() - Date.now();
+      if (remaining <= 0) {
+        $("countdown").innerHTML = `<p class="rsvp-intro">${escapeHtml(TEXT.past)}</p>`;
+        return;
+      }
+      const parts = [
+        ["days", Math.floor(remaining / 86400000)],
+        ["hours", Math.floor(remaining / 3600000) % 24],
+        ["minutes", Math.floor(remaining / 60000) % 60],
+        ["seconds", Math.floor(remaining / 1000) % 60]
+      ];
+      for (const [id, value] of parts) $(id).textContent = formatNumber(value, 2);
+    }
+    updateCountdown();
+    window.setInterval(updateCountdown, 1000);
+
+    let galleryIndex = 0;
+    function showGallery(index) {
+      const photos = CONFIG.photos.gallery;
+      if (!photos.length) return;
+      galleryIndex = (index + photos.length) % photos.length;
+      const image = $("galleryImage");
+      image.style.opacity = "0";
+      window.setTimeout(() => {
+        image.src = photos[galleryIndex];
+        image.alt = `${TEXT.galleryAlt} ${galleryIndex + 1}`;
+        image.style.opacity = "1";
+      }, 120);
+      setText("galleryCount", `${formatNumber(galleryIndex + 1, 2)} / ${formatNumber(photos.length, 2)}`);
+    }
+    $("galleryPrev").addEventListener("click", () => showGallery(galleryIndex - 1));
+    $("galleryNext").addEventListener("click", () => showGallery(galleryIndex + 1));
+    showGallery(0);
+
+    let toastTimeout;
+    function showToast(message) {
+      const toast = $("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      window.clearTimeout(toastTimeout);
+      toastTimeout = window.setTimeout(() => toast.classList.remove("show"), 2400);
+    }
+    $("copyAddress").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(currentLanguage === "km" ? CONFIG.venue.addressKm : CONFIG.venue.address);
+        showToast(TEXT.copied);
+      } catch (error) {
+        showToast(TEXT.copyError);
+      }
+    });
+
+    $("rsvpForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const formData = new FormData(event.currentTarget);
+      const name = String(formData.get("name")).trim();
+      rsvpResponse = { name, attendance: String(formData.get("attendance")) };
+      const message = rsvpResponse.attendance === "yes" ? TEXT.success : TEXT.declineSuccess;
+      $("formStatus").textContent = message.replace("{name}", name);
+      event.currentTarget.querySelector("button[type=submit]").textContent = TEXT.replySaved;
+      try {
+        localStorage.setItem("wedding-rsvp", JSON.stringify({
+          name,
+          attendance: formData.get("attendance"),
+          guestCount: formData.get("guestCount"),
+          note: formData.get("note"),
+          savedAt: new Date().toISOString()
+        }));
+      } catch (error) {
+        // The on-screen confirmation remains available when local storage is disabled.
+      }
+    });
+
+    let audioContext;
+    function chime() {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) {
+        showToast(TEXT.audioUnsupported);
+        return;
+      }
+      audioContext ||= new AudioContextClass();
+      if (audioContext.state === "suspended") audioContext.resume();
+      const now = audioContext.currentTime;
+      [523.25, 659.25, 783.99].forEach((frequency, index) => {
+        const oscillator = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+        oscillator.type = "sine";
+        oscillator.frequency.value = frequency;
+        gain.gain.setValueAtTime(.0001, now + index * .18);
+        gain.gain.exponentialRampToValueAtTime(.06, now + index * .18 + .03);
+        gain.gain.exponentialRampToValueAtTime(.0001, now + index * .18 + 1.1);
+        oscillator.connect(gain);
+        gain.connect(audioContext.destination);
+        oscillator.start(now + index * .18);
+        oscillator.stop(now + index * .18 + 1.15);
+      });
+    }
+    $("musicButton").addEventListener("click", () => {
+      musicActive = !musicActive;
+      if (musicActive && CONFIG.musicUrl) {
+        const audio = new Audio(CONFIG.musicUrl);
+        audio.loop = true;
+        audio.play().catch(() => showToast(TEXT.musicError));
+        $("musicButton")._audio = audio;
+      } else if (musicActive) {
+        chime();
+      } else if ($("musicButton")._audio) {
+        $("musicButton")._audio.pause();
+      }
+      $("musicButton").setAttribute("aria-pressed", String(musicActive));
+      setText("musicLabel", musicActive ? TEXT.musicOn : TEXT.musicOff);
+    });
+
+    document.querySelectorAll("[data-language]").forEach((button) => {
+      button.addEventListener("click", () => setLanguage(button.dataset.language));
+    });
+    setLanguage(CONFIG.language);
+    setupAmbient();
+  </script>
+</body>
+</html>
