@@ -507,10 +507,14 @@
         </div>
         <section class="rsvp" aria-label="RSVP">
           <p class="rsvp-intro" id="rsvpIntro"></p>
-          <form id="rsvpForm">
+          <form id="rsvpForm" action="https://formspree.io/f/mbgyqrdy" method="POST">
             <div class="form-row">
               <label for="rsvpName" id="nameLabel"></label>
               <input id="rsvpName" name="name" autocomplete="name" required>
+            </div>
+            <div class="form-row">
+              <label for="rsvpEmail" id="emailLabel"></label>
+              <input id="rsvpEmail" name="email" type="email" autocomplete="email">
             </div>
             <div class="form-row">
               <label for="attendance" id="attendanceLabel"></label>
@@ -525,7 +529,7 @@
             </div>
             <div class="form-row">
               <label for="rsvpNote" id="noteLabel"></label>
-              <textarea id="rsvpNote" name="note"></textarea>
+              <textarea id="rsvpNote" name="message"></textarea>
             </div>
             <button class="submit-button" type="submit" id="submitLabel"></button>
             <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
@@ -638,14 +642,17 @@
         rsvpTitle: "RSVP",
         rsvpIntro: "Your presence would make our celebration complete.",
         name: "Your name",
+        email: "Your email (optional)",
         attendance: "Will you join us?",
         yes: "Joyfully accepts",
         no: "Regretfully declines",
         guestCount: "Number of guests",
         note: "A note for the couple (optional)",
         submit: "Send your reply",
-        replySaved: "Reply saved",
-        success: "Thank you, {name}. Your reply has been saved on this device.",
+        replySaved: "Reply sent",
+        sending: "Sending...",
+        submitError: "We couldn't send your reply. Please try again.",
+        success: "Thank you, {name}. Your reply has been sent.",
         declineSuccess: "Thank you for letting us know, {name}. You will be missed.",
         footer: "With love, {names}",
         replay: "Replay envelope",
@@ -693,14 +700,17 @@
         rsvpTitle: "ការឆ្លើយតប",
         rsvpIntro: "វត្តមានរបស់លោកអ្នក នឹងធ្វើឱ្យពិធីអបអរសាទររបស់យើងកាន់តែពេញលេញ។",
         name: "ឈ្មោះរបស់លោកអ្នក",
+        email: "អ៊ីមែលរបស់លោកអ្នក (ជាជម្រើស)",
         attendance: "តើលោកអ្នកអាចចូលរួមបានទេ?",
         yes: "ចូលរួមដោយរីករាយ",
         no: "សូមអភ័យទោស មិនអាចចូលរួម",
         guestCount: "ចំនួនភ្ញៀវ",
         note: "សារជូនគូស្វាមីភរិយា (ជាជម្រើស)",
         submit: "ផ្ញើការឆ្លើយតប",
-        replySaved: "បានរក្សាទុកការឆ្លើយតប",
-        success: "សូមអរគុណ {name}។ ការឆ្លើយតបរបស់អ្នកត្រូវបានរក្សាទុកក្នុងឧបករណ៍នេះ។",
+        replySaved: "បានផ្ញើការឆ្លើយតប",
+        sending: "កំពុងផ្ញើ...",
+        submitError: "មិនអាចផ្ញើការឆ្លើយតបបានទេ។ សូមព្យាយាមម្តងទៀត។",
+        success: "សូមអរគុណ {name}។ ការឆ្លើយតបរបស់អ្នកត្រូវបានផ្ញើរួចហើយ។",
         declineSuccess: "សូមអរគុណដែលបានជូនដំណឹង {name}។ យើងនឹងនឹករលឹកអ្នក។",
         footer: "ដោយក្តីស្រឡាញ់ ពី {names}",
         replay: "បើកលិខិតម្តងទៀត",
@@ -775,6 +785,7 @@
       setText("rsvpTitle", TEXT.rsvpTitle);
       setText("rsvpIntro", TEXT.rsvpIntro);
       setText("nameLabel", TEXT.name);
+      setText("emailLabel", TEXT.email);
       setText("attendanceLabel", TEXT.attendance);
       setText("attendYes", TEXT.yes);
       setText("attendNo", TEXT.no);
@@ -939,20 +950,48 @@
       }
     });
 
-    $("rsvpForm").addEventListener("submit", (event) => {
+    $("rsvpForm").addEventListener("submit", async (event) => {
       event.preventDefault();
-      const formData = new FormData(event.currentTarget);
+      const form = event.currentTarget;
+      const submitButton = form.querySelector("button[type=submit]");
+      const formData = new FormData(form);
       const name = String(formData.get("name")).trim();
+      submitButton.disabled = true;
+      submitButton.textContent = TEXT.sending;
+      $("formStatus").textContent = "";
+      let response;
+      try {
+        response = await fetch(form.action, {
+          method: form.method,
+          body: formData,
+          headers: { Accept: "application/json" }
+        });
+      } catch (error) {
+        console.error("Could not submit the RSVP.", error);
+        $("formStatus").textContent = TEXT.submitError;
+        submitButton.disabled = false;
+        submitButton.textContent = TEXT.submit;
+        return;
+      }
+      if (!response.ok) {
+        console.error(`Formspree submission failed: ${response.status}`);
+        $("formStatus").textContent = TEXT.submitError;
+        submitButton.disabled = false;
+        submitButton.textContent = TEXT.submit;
+        return;
+      }
+
       rsvpResponse = { name, attendance: String(formData.get("attendance")) };
       const message = rsvpResponse.attendance === "yes" ? TEXT.success : TEXT.declineSuccess;
       $("formStatus").textContent = message.replace("{name}", name);
-      event.currentTarget.querySelector("button[type=submit]").textContent = TEXT.replySaved;
+      submitButton.textContent = TEXT.replySaved;
+      submitButton.disabled = false;
       try {
         localStorage.setItem("wedding-rsvp", JSON.stringify({
           name,
           attendance: formData.get("attendance"),
           guestCount: formData.get("guestCount"),
-          note: formData.get("note"),
+          note: formData.get("message"),
           savedAt: new Date().toISOString()
         }));
       } catch (error) {
